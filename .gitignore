@@ -1,0 +1,14 @@
+# All PDFs (certificates)
+*.pdf
+
+# All Images (except profile photo)
+*.jpeg
+*.jpg
+*.png
+!profile.jpeg
+
+# OS files
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Arigonda Varun Teja — AI & Data Science Student Portfolio. Skilled in Machine Learning, Computer Vision, and Data Analysis.">
+<title>Varun Teja — Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"SF Pro Display"', '"Inter"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      colors: {
+        dark: '#111111',
+        mid: '#555555',
+        soft: '#888888',
+        light: '#e5e7eb',
+        lightest: '#f3f4f6',
+      }
+    }
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #ffffff; color: #111111; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #f3f4f6; }
+  ::-webkit-scrollbar-thumb { background: #c0c0c0; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #999; }
+
+  /* Custom gradient text */
+  .grad-text {
+    background: linear-gradient(135deg, #111111 0%, #555555 50%, #999999 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  /* Gradient card */
+  .grad-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 50%, #f0f1f3 100%);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), box-shadow 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .grad-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+
+  /* Subtle separator */
+  .sep {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.08), transparent);
+  }
+
+  /* Section bg alternating */
+  .section-white { background: linear-gradient(135deg, #ffffff 0%, #f9fafb 50%, #f3f4f6 100%); }
+  .section-grey { background: linear-gradient(135deg, #f3f4f6 0%, #ebedf0 50%, #e5e7eb 100%); }
+
+  /* Typing cursor */
+  .type-cursor { display: inline-block; width: 2px; height: 1em; background: #111; vertical-align: text-bottom; margin-left: 2px; animation: cursorBlink 0.8s step-end infinite; }
+  @keyframes cursorBlink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* Profile photo */
+  .photo-ring {
+    background: linear-gradient(135deg, #111111 0%, #555555 50%, #cccccc 100%);
+    padding: 3px;
+    border-radius: 50%;
+  }
+  .photo-ring img {
+    border-radius: 50%;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .photo-ring:hover img { transform: scale(1.05); }
+
+  /* Skill bar */
+  .skill-track { height: 4px; background: rgba(0,0,0,0.06); border-radius: 4px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #111111, #888888); width: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+
+  /* Timeline */
+  .timeline-line { width: 2px; background: linear-gradient(to bottom, #cccccc 0%, #e5e7eb 100%); }
+  .timeline-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #111111, #555555); box-shadow: 0 0 0 4px #f3f4f6; }
+
+  /* Project tilt */
+  .tilt-card { transform-style: preserve-3d; perspective: 1000px; }
+
+  /* Tag pill */
+  .tag-pill {
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    border: 1px solid rgba(0,0,0,0.06);
+    color: #555;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  /* Cert card gradient border */
+  .cert-border {
+    background: linear-gradient(135deg, rgba(0,0,0,0.08), rgba(0,0,0,0.02));
+    border-radius: 16px;
+    padding: 1px;
+  }
+  .cert-inner {
+    background: linear-gradient(145deg, #ffffff, #f8f9fa, #f3f4f6);
+    border-radius: 15px;
+    padding: 1.3rem 1.4rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .cert-border:hover .cert-inner {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  }
+
+  /* Nav */
+  .nav-blur { background: rgba(255,255,255,0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+
+  /* Mobile menu */
+  .mobile-menu { transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+  .mobile-menu.open { transform: translateX(0); }
+
+  /* Hamburger */
+  .ham span { display: block; width: 20px; height: 1.5px; background: #111; transition: all 0.3s; margin: 5px 0; }
+  .ham.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+  .ham.active span:nth-child(2) { opacity: 0; }
+  .ham.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+  /* Reveal init */
+  .reveal-up { opacity: 0; transform: translateY(30px); }
+
+  /* Contact icon */
+  .contact-icon-wrap {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: linear-gradient(135deg, #111111, #333333);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr !important; text-align: center; }
+    .hero-photo-col { order: -1; }
+    .about-grid { grid-template-columns: 1fr !important; }
+    .skills-cols { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav-blur fixed top-0 w-full z-50">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="#" class="text-lg font-bold tracking-tight" style="font-family:'Inter'">
+      <span class="grad-text">varun</span><span style="color:#999">teja</span>
+    </a>
+    <ul class="hidden md:flex gap-8 items-center">
+      <li><a href="#about" class="text-sm text-mid hover:text-dark transition-colors duration-200">About</a></li>
+      <li><a href="#skills" class="text-sm text-mid hover:text-dark transition-colors duration-200">Skills</a></li>
+      <li><a href="#projects" class="text-sm text-mid hover:text-dark transition-colors duration-200">Projects</a></li>
+      <li><a href="#education" class="text-sm text-mid hover:text-dark transition-colors duration-200">Education</a></li>
+      <li><a href="#certs" class="text-sm text-mid hover:text-dark transition-colors duration-200">Certifications</a></li>
+      <li><a href="#contact" class="text-sm text-mid hover:text-dark transition-colors duration-200">Contact</a></li>
+    </ul>
+    <button class="ham md:hidden relative z-50" id="hamBtn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu fixed inset-0 z-40 bg-white/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8" id="mobileMenu">
+  <a href="#about" class="text-2xl font-light text-dark mob-link">About</a>
+  <a href="#skills" class="text-2xl font-light text-dark mob-link">Skills</a>
+  <a href="#projects" class="text-2xl font-light text-dark mob-link">Projects</a>
+  <a href="#education" class="text-2xl font-light text-dark mob-link">Education</a>
+  <a href="#certs" class="text-2xl font-light text-dark mob-link">Certifications</a>
+  <a href="#contact" class="text-2xl font-light text-dark mob-link">Contact</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero" class="section-white min-h-screen flex items-center relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 w-full pt-24 pb-16">
+    <div class="hero-grid grid grid-cols-[1.3fr_1fr] gap-16 items-center">
+      <div>
+        <p class="text-sm font-mono text-soft tracking-widest uppercase mb-6 reveal-up">AI & Data Science Student</p>
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight mb-2 reveal-up">
+          <span class="grad-text">Arigonda</span>
+        </h1>
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight mb-6 reveal-up">
+          Varun Teja
+        </h1>
+        <div class="font-mono text-sm text-soft mb-6 reveal-up h-6">
+          <span class="text-mid">&gt; </span><span id="heroTyped" class="text-dark"></span><span class="type-cursor"></span>
+        </div>
+        <p class="text-base text-mid leading-relaxed max-w-md mb-8 reveal-up">
+          Motivated B.Tech student skilled in <strong class="text-dark font-medium">Machine Learning</strong>, 
+          <strong class="text-dark font-medium">Computer Vision</strong>, and 
+          <strong class="text-dark font-medium">Data Analysis</strong>. 
+          Building intelligent systems that solve real-world problems.
+        </p>
+        <div class="flex gap-3 flex-wrap reveal-up">
+          <a href="#projects" class="inline-block px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg" style="background:linear-gradient(135deg,#111111,#2e2e2e)">
+            View Projects
+          </a>
+          <a href="#contact" class="inline-block px-6 py-3 rounded-xl text-sm font-semibold text-dark border border-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-black/20 hover:shadow-md" style="background:linear-gradient(135deg,#ffffff,#f3f4f6)">
+            Get in Touch
+          </a>
+        </div>
+        <!-- Stats -->
+        <div class="flex gap-10 mt-10 reveal-up">
+          <div>
+            <span class="block text-3xl font-black grad-text leading-none" data-count="5">0</span>
+            <span class="text-xs text-soft uppercase tracking-widest mt-1 block">Projects</span>
+          </div>
+          <div>
+            <span class="block text-3xl font-black grad-text leading-none" data-count="30">0</span>
+            <span class="text-xs text-soft uppercase tracking-widest mt-1 block">Certifications</span>
+          </div>
+          <div>
+            <span class="block text-3xl font-black grad-text leading-none" data-count="96">0</span>
+            <span class="text-xs text-soft uppercase tracking-widest mt-1 block">Intermediate %</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo-col flex justify-center reveal-up">
+        <div class="photo-ring" style="width:300px;height:300px">
+          <img src="profile.jpeg" alt="Varun Teja" style="width:100%;height:100%;object-fit:cover;object-position:center top">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about" class="section-grey">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="about-grid grid grid-cols-[1fr_1.4fr] gap-16 items-center">
+      <div class="reveal-up">
+        <div class="glass rounded-2xl p-8 text-center">
+          <div class="photo-ring mx-auto mb-5" style="width:160px;height:160px">
+            <img src="profile.jpeg" alt="Varun Teja" style="width:100%;height:100%;object-fit:cover;object-position:center top">
+          </div>
+          <h3 class="font-bold text-lg">Arigonda Varun Teja</h3>
+          <p class="text-sm text-soft font-mono mt-1">AI & Data Science</p>
+        </div>
+      </div>
+      <div class="reveal-up">
+        <p class="text-xs font-mono text-soft tracking-widest uppercase mb-3">About Me</p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6">
+          Building systems that <span class="grad-text">learn & reason</span>
+        </h2>
+        <p class="text-mid leading-relaxed mb-4">
+          I'm a B.Tech student in Artificial Intelligence & Data Science at Saveetha School of Engineering (SIMATS), Chennai. I'm passionate about turning raw data into meaningful intelligence — from brain tumor detection using computer vision to AI-powered air quality monitoring.
+        </p>
+        <p class="text-mid leading-relaxed mb-6">
+          When I'm not coding, I'm exploring generative AI, sharpening algorithms, and competing in hackathons. I love open problems and building things that matter.
+        </p>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="grad-card rounded-xl px-4 py-3">
+            <p class="text-xs text-soft uppercase tracking-wider">University</p>
+            <p class="text-sm font-medium mt-0.5">SIMATS, Chennai</p>
+          </div>
+          <div class="grad-card rounded-xl px-4 py-3">
+            <p class="text-xs text-soft uppercase tracking-wider">Batch</p>
+            <p class="text-sm font-medium mt-0.5">2024 – 2028</p>
+          </div>
+          <div class="grad-card rounded-xl px-4 py-3">
+            <p class="text-xs text-soft uppercase tracking-wider">Focus</p>
+            <p class="text-sm font-medium mt-0.5">AI & Data Science</p>
+          </div>
+          <div class="grad-card rounded-xl px-4 py-3">
+            <p class="text-xs text-soft uppercase tracking-wider">Location</p>
+            <p class="text-sm font-medium mt-0.5">Chennai, India</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ==================== SKILLS ==================== -->
+<section id="skills" class="section-white">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="text-center mb-16 reveal-up">
+      <p class="text-xs font-mono text-soft tracking-widest uppercase mb-3">Tech Stack</p>
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Technical <span class="grad-text">Skills</span></h2>
+    </div>
+
+    <!-- Skill Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+      <div class="grad-card rounded-2xl p-6 reveal-up">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">🐍</div>
+        <h3 class="font-semibold text-sm mb-1">Python</h3>
+        <p class="text-xs text-soft mb-3">Primary language for AI/ML</p>
+        <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 reveal-up">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">⚙️</div>
+        <h3 class="font-semibold text-sm mb-1">C Programming</h3>
+        <p class="text-xs text-soft mb-3">Systems & algorithms</p>
+        <div class="skill-track"><div class="skill-fill" data-width="70"></div></div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 reveal-up">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">🤖</div>
+        <h3 class="font-semibold text-sm mb-1">Machine Learning</h3>
+        <p class="text-xs text-soft mb-3">Regression, classification, evaluation</p>
+        <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 reveal-up">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">👁️</div>
+        <h3 class="font-semibold text-sm mb-1">Computer Vision</h3>
+        <p class="text-xs text-soft mb-3">OpenCV, image processing, detection</p>
+        <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 reveal-up">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">📊</div>
+        <h3 class="font-semibold text-sm mb-1">Data Science</h3>
+        <p class="text-xs text-soft mb-3">EDA, NumPy, Pandas, Matplotlib</p>
+        <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 reveal-up">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">✨</div>
+        <h3 class="font-semibold text-sm mb-1">Generative AI</h3>
+        <p class="text-xs text-soft mb-3">Prompt engineering, LLMs</p>
+        <div class="skill-track"><div class="skill-fill" data-width="75"></div></div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 reveal-up">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">🌐</div>
+        <h3 class="font-semibold text-sm mb-1">Web Development</h3>
+        <p class="text-xs text-soft mb-3">HTML, CSS, JS, Flask</p>
+        <div class="skill-track"><div class="skill-fill" data-width="68"></div></div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 reveal-up">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">🔧</div>
+        <h3 class="font-semibold text-sm mb-1">Git & GitHub</h3>
+        <p class="text-xs text-soft mb-3">Version control, collaboration</p>
+        <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 reveal-up">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg mb-4" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">📐</div>
+        <h3 class="font-semibold text-sm mb-1">DSA</h3>
+        <p class="text-xs text-soft mb-3">Data structures & algorithms</p>
+        <div class="skill-track"><div class="skill-fill" data-width="75"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ==================== PROJECTS ==================== -->
+<section id="projects" class="section-grey">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="text-center mb-16 reveal-up">
+      <p class="text-xs font-mono text-soft tracking-widest uppercase mb-3">Portfolio</p>
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Featured <span class="grad-text">Projects</span></h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Project 1 -->
+      <div class="tilt-card grad-card rounded-2xl overflow-hidden reveal-up" data-tilt>
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">🧠</div>
+          <h3 class="font-bold text-base mb-2">Brain Tumor Detection</h3>
+          <p class="text-sm text-mid leading-relaxed mb-4">MRI-based tumor detection using OpenCV and image processing for early medical diagnosis assistance.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">OpenCV</span>
+            <span class="tag-pill">Computer Vision</span>
+          </div>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="text-xs font-mono text-soft hover:text-dark transition-colors">→ View on GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="tilt-card grad-card rounded-2xl overflow-hidden reveal-up" data-tilt>
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">⛅</div>
+          <h3 class="font-bold text-base mb-2">ClimaLens-DHV</h3>
+          <p class="text-sm text-mid leading-relaxed mb-4">Climate data visualization and analysis platform for understanding environmental trends using interactive dashboards.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">Data Viz</span>
+            <span class="tag-pill">Climate</span>
+          </div>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="text-xs font-mono text-soft hover:text-dark transition-colors">→ View on GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="tilt-card grad-card rounded-2xl overflow-hidden reveal-up" data-tilt>
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">🏥</div>
+          <h3 class="font-bold text-base mb-2">Medinote AI Ambient</h3>
+          <p class="text-sm text-mid leading-relaxed mb-4">AI-powered clinical intelligence system that generates structured medical notes and assists in healthcare workflows.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tag-pill">AI</span>
+            <span class="tag-pill">Healthcare</span>
+            <span class="tag-pill">NLP</span>
+          </div>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="text-xs font-mono text-soft hover:text-dark transition-colors">→ View on GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="tilt-card grad-card rounded-2xl overflow-hidden reveal-up" data-tilt>
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">🔒</div>
+          <h3 class="font-bold text-base mb-2">Air Secure</h3>
+          <p class="text-sm text-mid leading-relaxed mb-4">Security-focused application designed to enhance safe data handling and system monitoring using modern technologies.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tag-pill">Security</span>
+            <span class="tag-pill">Monitoring</span>
+            <span class="tag-pill">System</span>
+          </div>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="text-xs font-mono text-soft hover:text-dark transition-colors">→ View on GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="tilt-card grad-card rounded-2xl overflow-hidden reveal-up" data-tilt>
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">📊</div>
+          <h3 class="font-bold text-base mb-2">Query Capstone</h3>
+          <p class="text-sm text-mid leading-relaxed mb-4">Web-based system for structured query processing and data analysis with efficient filtering and visualization features.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tag-pill">Web</span>
+            <span class="tag-pill">Data Analysis</span>
+            <span class="tag-pill">Query</span>
+          </div>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="text-xs font-mono text-soft hover:text-dark transition-colors">→ View on GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="tilt-card grad-card rounded-2xl overflow-hidden reveal-up" data-tilt>
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">📦</div>
+          <h3 class="font-bold text-base mb-2">Inventory Management App</h3>
+          <p class="text-sm text-mid leading-relaxed mb-4">End-to-end inventory management system with real-time tracking, built using full-stack development technologies.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tag-pill">Full Stack</span>
+            <span class="tag-pill">Inventory</span>
+            <span class="tag-pill">Real-time</span>
+          </div>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="text-xs font-mono text-soft hover:text-dark transition-colors">→ View on GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 7 -->
+      <div class="tilt-card grad-card rounded-2xl overflow-hidden reveal-up" data-tilt>
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">🛡️</div>
+          <h3 class="font-bold text-base mb-2">Bloom Filter — Intrusion Detection</h3>
+          <p class="text-sm text-mid leading-relaxed mb-4">Fast, memory-efficient cybersecurity system to detect malicious network traffic using probabilistic data structures.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">Security</span>
+            <span class="tag-pill">Bloom Filter</span>
+          </div>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="text-xs font-mono text-soft hover:text-dark transition-colors">→ View on GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 8 -->
+      <div class="tilt-card grad-card rounded-2xl overflow-hidden reveal-up" data-tilt>
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">📈</div>
+          <h3 class="font-bold text-base mb-2">EDA Query Processing Framework</h3>
+          <p class="text-sm text-mid leading-relaxed mb-4">Flask web app for automated exploratory data analysis, filtering, aggregation, and statistical visualization.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tag-pill">Flask</span>
+            <span class="tag-pill">Pandas</span>
+            <span class="tag-pill">EDA</span>
+          </div>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="text-xs font-mono text-soft hover:text-dark transition-colors">→ View on GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 9 -->
+      <div class="tilt-card grad-card rounded-2xl overflow-hidden reveal-up" data-tilt>
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">🌍</div>
+          <h3 class="font-bold text-base mb-2">Air Quality Monitoring System</h3>
+          <p class="text-sm text-mid leading-relaxed mb-4">Full-stack app with interactive dashboards, Gemini AI chatbot, and India map for real-time AQI monitoring.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tag-pill">Flask</span>
+            <span class="tag-pill">React</span>
+            <span class="tag-pill">Gemini AI</span>
+          </div>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="text-xs font-mono text-soft hover:text-dark transition-colors">→ View on GitHub</a>
+        </div>
+      </div>
+
+      <!-- Project 10 -->
+      <div class="tilt-card grad-card rounded-2xl overflow-hidden reveal-up" data-tilt>
+        <div class="p-6">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb)">♻️</div>
+          <h3 class="font-bold text-base mb-2">Smart Waste Management</h3>
+          <p class="text-sm text-mid leading-relaxed mb-4">IoT-based system optimizing waste collection routes using sensor data and predictive analytics.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span class="tag-pill">IoT</span>
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">Optimization</span>
+          </div>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="text-xs font-mono text-soft hover:text-dark transition-colors">→ View on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ==================== EDUCATION ==================== -->
+<section id="education" class="section-white">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="text-center mb-16 reveal-up">
+      <p class="text-xs font-mono text-soft tracking-widest uppercase mb-3">Education</p>
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Academic <span class="grad-text">Timeline</span></h2>
+    </div>
+
+    <div class="max-w-2xl mx-auto relative">
+      <!-- Timeline line -->
+      <div class="timeline-line absolute left-[23px] top-2 bottom-2"></div>
+
+      <div class="space-y-10">
+        <div class="flex gap-6 reveal-up">
+          <div class="relative flex-shrink-0 mt-1.5"><div class="timeline-dot"></div></div>
+          <div class="grad-card rounded-xl px-5 py-4 flex-1">
+            <p class="text-xs font-mono text-soft tracking-wider mb-1">2024 – 2028</p>
+            <h3 class="font-semibold text-sm">B.Tech — AI & Data Science</h3>
+            <p class="text-sm text-mid mt-0.5">Saveetha School of Engineering, SIMATS, Chennai</p>
+          </div>
+        </div>
+        <div class="flex gap-6 reveal-up">
+          <div class="relative flex-shrink-0 mt-1.5"><div class="timeline-dot"></div></div>
+          <div class="grad-card rounded-xl px-5 py-4 flex-1">
+            <p class="text-xs font-mono text-soft tracking-wider mb-1">2022 – 2024</p>
+            <h3 class="font-semibold text-sm">Intermediate (MPC) — <span class="grad-text font-bold">96%</span></h3>
+            <p class="text-sm text-mid mt-0.5">Vikram Junior College, Srikalahasti, AP</p>
+          </div>
+        </div>
+        <div class="flex gap-6 reveal-up">
+          <div class="relative flex-shrink-0 mt-1.5"><div class="timeline-dot"></div></div>
+          <div class="grad-card rounded-xl px-5 py-4 flex-1">
+            <p class="text-xs font-mono text-soft tracking-wider mb-1">2022</p>
+            <h3 class="font-semibold text-sm">SSC — <span class="grad-text font-bold">93%</span></h3>
+            <p class="text-sm text-mid mt-0.5">Sri Vidya Jyothi High School, Srikalahasti</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ==================== CERTIFICATIONS ==================== -->
+<section id="certs" class="section-grey">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="text-center mb-16 reveal-up">
+      <p class="text-xs font-mono text-soft tracking-widest uppercase mb-3">Credentials</p>
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Certifi<span class="grad-text">cations</span></h2>
+      <p class="text-sm text-soft mt-3">15 key certifications — click to view certificate</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">AI & Machine Learning</h3><p class="text-xs text-soft">Reliance</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Introduction to Machine Learning</h3><p class="text-xs text-soft">Microsoft</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Generative AI Fundamentals</h3><p class="text-xs text-soft">Databricks</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Generative AI Virtual Experience</h3><p class="text-xs text-soft">Forage</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Machine Learning using Python</h3><p class="text-xs text-soft">Futureskills Prime</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Introduction to Internet of Things</h3><p class="text-xs text-soft">NPTEL</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Google Workshop</h3><p class="text-xs text-soft">Google</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Understanding Agentic AI</h3><p class="text-xs text-soft">Online Certification</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Prompt Engineering</h3><p class="text-xs text-soft">Simplilearn</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">AI Course</h3><p class="text-xs text-soft">Jio</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">AI/ML Certification</h3><p class="text-xs text-soft">Intellipaat</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Yuva AI Program</h3><p class="text-xs text-soft">Yuva AI</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">AI Security</h3><p class="text-xs text-soft">Securiti</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Ethics in Generative AI</h3><p class="text-xs text-soft">Online Certification</p></div></div>
+      <div class="cert-border reveal-up"><div class="cert-inner"><h3 class="font-semibold text-sm mb-1">Supervised Machine Learning</h3><p class="text-xs text-soft">Online Certification</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ==================== ACHIEVEMENTS ==================== -->
+<section id="achievements" class="section-white">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="text-center mb-16 reveal-up">
+      <p class="text-xs font-mono text-soft tracking-widest uppercase mb-3">Milestones</p>
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Achieve<span class="grad-text">ments</span></h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+      <div class="grad-card rounded-2xl p-6 flex gap-4 items-start reveal-up">
+        <span class="text-2xl">🏆</span>
+        <div>
+          <h3 class="font-semibold text-sm">Nextwave State-Level Hackathon</h3>
+          <p class="text-xs text-mid mt-1 leading-relaxed">Participated in AP's premier state-level technology hackathon, showcasing AI/ML innovation.</p>
+        </div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 flex gap-4 items-start reveal-up">
+        <span class="text-2xl">⚡</span>
+        <div>
+          <h3 class="font-semibold text-sm">State-Level Buildathon</h3>
+          <p class="text-xs text-mid mt-1 leading-relaxed">Built real solutions under time constraints at state-level buildathon events.</p>
+        </div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 flex gap-4 items-start reveal-up">
+        <span class="text-2xl">🎯</span>
+        <div>
+          <h3 class="font-semibold text-sm">GDG Participation</h3>
+          <p class="text-xs text-mid mt-1 leading-relaxed">Active participant in Google Developer Groups events and workshops.</p>
+        </div>
+      </div>
+      <div class="grad-card rounded-2xl p-6 flex gap-4 items-start reveal-up">
+        <span class="text-2xl">💡</span>
+        <div>
+          <h3 class="font-semibold text-sm">Multiple College Hackathons</h3>
+          <p class="text-xs text-mid mt-1 leading-relaxed">Consistent hackathon participant — building innovative solutions across competitions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact" class="section-grey">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <div class="max-w-lg mx-auto text-center">
+      <div class="glass rounded-3xl p-10 reveal-up" style="border:1px solid rgba(0,0,0,0.06)">
+        <p class="text-xs font-mono text-soft tracking-widest uppercase mb-3">Contact</p>
+        <h2 class="text-3xl font-bold tracking-tight mb-3">Get in <span class="grad-text">Touch</span></h2>
+        <p class="text-sm text-mid leading-relaxed mb-8">Open to collaborations, hackathons, internships, or just talking tech.</p>
+
+        <div class="space-y-3 mb-6 text-left">
+          <a href="mailto:varuntejarigonda@gmail.com" class="flex items-center gap-3 p-3 rounded-xl transition-all duration-300 hover:bg-black/[0.02]">
+            <div class="contact-icon-wrap"><svg width="16" height="16" fill="none" stroke="white" viewBox="0 0 24 24" stroke-width="1.5"><path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div>
+            <div>
+              <p class="text-[10px] text-soft uppercase tracking-wider">Email</p>
+              <p class="text-sm font-medium">varuntejarigonda@gmail.com</p>
+            </div>
+          </a>
+          <a href="https://github.com/varuntej-1705" target="_blank" class="flex items-center gap-3 p-3 rounded-xl transition-all duration-300 hover:bg-black/[0.02]">
+            <div class="contact-icon-wrap"><svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></div>
+            <div>
+              <p class="text-[10px] text-soft uppercase tracking-wider">GitHub</p>
+              <p class="text-sm font-medium">github.com/varuntej-1705</p>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/varun-tej-arigonda" target="_blank" class="flex items-center gap-3 p-3 rounded-xl transition-all duration-300 hover:bg-black/[0.02]">
+            <div class="contact-icon-wrap"><svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            <div>
+              <p class="text-[10px] text-soft uppercase tracking-wider">LinkedIn</p>
+              <p class="text-sm font-medium">varun-tej-arigonda</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-8 text-center" style="background:linear-gradient(135deg,#ffffff,#f3f4f6)">
+  <p class="text-xs text-soft">Designed & built by <strong class="text-dark font-medium">Arigonda Varun Teja</strong> · Chennai, India</p>
+</footer>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+// ── Mobile Menu ──
+const hamBtn = document.getElementById('hamBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+hamBtn.addEventListener('click', () => {
+  hamBtn.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mob-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamBtn.classList.remove('active');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// ── GSAP Animations ──
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero entrance
+gsap.utils.toArray('#hero .reveal-up').forEach((el, i) => {
+  gsap.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.15 * i, ease: 'power3.out' });
+});
+
+// Section reveals
+gsap.utils.toArray('.reveal-up').forEach(el => {
+  if (el.closest('#hero')) return; // skip hero (handled above)
+  gsap.fromTo(el,
+    { opacity: 0, y: 30 },
+    { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+    }
+  );
+});
+
+// Skill bars
+gsap.utils.toArray('.skill-fill').forEach(bar => {
+  ScrollTrigger.create({
+    trigger: bar,
+    start: 'top 90%',
+    onEnter: () => { bar.style.width = bar.dataset.width + '%'; }
+  });
+});
+
+// ── Typing Animation ──
+const roles = ['AI & Data Science Student', 'Machine Learning Developer', 'Computer Vision Enthusiast', 'Problem Solver', 'Full-Stack Builder'];
+let ri = 0, ci = 0, deleting = false;
+function typeHero() {
+  const el = document.getElementById('heroTyped');
+  const word = roles[ri];
+  if (!deleting) {
+    el.textContent = word.slice(0, ++ci);
+    if (ci === word.length) { deleting = true; setTimeout(typeHero, 2200); return; }
+    setTimeout(typeHero, 75);
+  } else {
+    el.textContent = word.slice(0, --ci);
+    if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(typeHero, 400); return; }
+    setTimeout(typeHero, 40);
+  }
+}
+typeHero();
+
+// ── Counter Animation ──
+function animateCounter(el, target) {
+  let v = 0;
+  const step = Math.max(1, Math.ceil(target / 50));
+  const suffix = el.textContent.includes('%') ? '%' : '+';
+  const timer = setInterval(() => {
+    v += step;
+    if (v >= target) { v = target; clearInterval(timer); }
+    el.textContent = v + suffix;
+  }, 25);
+}
+
+const statEls = document.querySelectorAll('[data-count]');
+const statsObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      statEls.forEach(el => animateCounter(el, parseInt(el.dataset.count)));
+      statsObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+statEls.forEach(el => statsObserver.observe(el));
+
+// ── 3D Tilt on Project Cards ──
+document.querySelectorAll('[data-tilt]').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rotX = ((y - rect.height / 2) / rect.height) * -6;
+    const rotY = ((x - rect.width / 2) / rect.width) * 6;
+    card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transition = 'transform 0.4s ease';
+    card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
+  });
+  card.addEventListener('mouseenter', () => { card.style.transition = 'none'; });
+});
+
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
