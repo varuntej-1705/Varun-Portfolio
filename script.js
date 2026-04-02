@@ -426,35 +426,51 @@ if ('serviceWorker' in navigator) {
     });
 }
 
-let deferredPrompt;
 const pwaItem = document.getElementById('pwa-item');
 const pwaBtn = document.getElementById('pwa-install');
+const mobileBanner = document.getElementById('mobile-install-banner');
+const mobileInstallBtn = document.getElementById('pwa-install-mobile');
+const closeBannerBtn = document.getElementById('close-install-banner');
 
 window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
+    
+    // Show desktop nav button
     if (pwaItem) pwaItem.style.display = 'block';
+    
+    // Show mobile banner if on small screen
+    if (window.innerWidth <= 768 && mobileBanner) {
+        mobileBanner.style.display = 'block';
+        mobileBanner.classList.add('slideUp');
+    }
 });
 
-if (pwaBtn) {
-    pwaBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult) => {
-            if (choiceResult.outcome === 'accepted') {
-                console.log('User accepted the PWA install');
-                if (pwaItem) pwaItem.style.display = 'none';
-            }
-            deferredPrompt = null;
-        });
+function triggerInstall() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') {
+            console.log('User accepted the PWA install');
+            if (pwaItem) pwaItem.style.display = 'none';
+            if (mobileBanner) mobileBanner.style.display = 'none';
+        }
+        deferredPrompt = null;
     });
 }
+
+if (pwaBtn) pwaBtn.addEventListener('click', (e) => { e.preventDefault(); triggerInstall(); });
+if (mobileInstallBtn) mobileInstallBtn.addEventListener('click', triggerInstall);
+if (closeBannerBtn) closeBannerBtn.addEventListener('click', () => {
+    if (mobileBanner) mobileBanner.style.display = 'none';
+});
 
 window.addEventListener('appinstalled', () => {
     console.log('PWA installed');
     if (pwaItem) pwaItem.style.display = 'none';
+    if (mobileBanner) mobileBanner.style.display = 'none';
 });
+
 
 
 

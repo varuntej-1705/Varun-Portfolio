@@ -63,9 +63,10 @@
 
         <div class="hero-btns">
           <a href="#projects" class="hbtn hbtn-fill">Selected Work</a>
-          <a href="Varunteja A_FInal Resume(1).pdf" class="hbtn hbtn-ghost cert-link">View CV</a>
+          <a href="Resume-Varun-Teja.pdf" class="hbtn hbtn-ghost cert-link">View CV</a>
           <a href="#contact" class="hbtn hbtn-ghost">Connect</a>
         </div>
+
 
       </div>
       <div class="hero-right">
@@ -340,6 +341,20 @@
 
   <!-- Core Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- PWA MOBILE INSTALL BANNER -->
+  <div id="mobile-install-banner" class="mobile-only" style="display:none; position:fixed; bottom:20px; left:20px; right:20px; z-index:10000; background:var(--ink); border:1.5px solid var(--accent); border-radius:12px; padding:1.2rem; box-shadow:0 20px 50px rgba(0,0,0,0.8);">
+    <div style="display:flex; align-items:center; gap:1.2rem;">
+      <img src="profile.jpeg" style="width:48px; height:48px; border-radius:8px; object-fit:cover;" alt="App Icon">
+      <div style="flex:1;">
+        <h4 style="font-family:var(--font-display); font-size:1.1rem; margin-bottom:0.2rem;">VARUN TEJA AI</h4>
+        <p style="font-family:var(--font-mono); font-size:0.6rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em;">Install for the full experience</p>
+      </div>
+      <button id="pwa-install-mobile" style="background:var(--accent); color:var(--paper); border:none; padding:0.6rem 1.2rem; border-radius:6px; font-family:var(--font-mono); font-size:0.7rem; font-weight:700; cursor:pointer;">INSTALL</button>
+      <button id="close-install-banner" style="background:transparent; border:none; color:var(--muted); font-size:1.2rem; cursor:pointer;">&times;</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
+
 </html>
