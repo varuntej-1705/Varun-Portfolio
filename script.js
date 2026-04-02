@@ -281,7 +281,8 @@ const counterObserver = new IntersectionObserver(entries=>{
       });
     }
   });
-}, {threshold: 0.5});
+}, {threshold: 0.1});
+
 
 const statsSection = document.querySelector('.hero-right');
 if(statsSection) counterObserver.observe(statsSection);
@@ -400,12 +401,18 @@ document.addEventListener('keydown', (e) => {
     });
 
     function updateCursor() {
+        if (!window.matchMedia('(pointer: fine)').matches) return;
         posX += (mouseX - posX) * speed;
         posY += (mouseY - posY) * speed;
-        cursor.style.transform = `translate3d(${posX - (cursor.offsetWidth/2)}px, ${posY - (cursor.offsetHeight/2)}px, 0)`;
+        cursor.style.transform = `translate3d(${posX - (cursor.offsetWidth/2)}px, ${posY - (posY/2)}px, 0)`;
         requestAnimationFrame(updateCursor);
     }
-    updateCursor();
+    if (window.matchMedia('(pointer: fine)').matches) {
+        updateCursor();
+    } else {
+        cursor.style.display = 'none';
+    }
+
 
     const hoverables = 'a, button, .proj-card, .cert-item, .ach-row, .hero-stat-card, .lpill, .clink, .hbtn';
     document.querySelectorAll(hoverables).forEach(el => {

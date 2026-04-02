@@ -1442,6 +1442,11 @@ footer .accent-dot {
   .mobile-only {
     display: block !important;
   }
+  #mobile-install-banner {
+    z-index: 100000 !important;
+    pointer-events: auto !important;
+    user-select: none;
+  }
   #mobile-install-banner.slideUp {
     animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
@@ -1450,6 +1455,7 @@ footer .accent-dot {
   from { transform: translateY(150%); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+
 
 
 /* ═══ MODAL ═══ */
