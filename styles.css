@@ -162,19 +162,28 @@ nav {
 
 .nav-links {
   display: flex;
-  gap: 2.5rem;
-  list-style: none
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
 }
 
-.nav-links a {
-  font-family: var(--font-mono);
-  font-size: .7rem;
-  color: rgba(245, 242, 235, .5);
-  text-decoration: none;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  transition: color .3s;
-  cursor: none;
+#pwa-install {
+  background: rgba(255, 77, 28, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  transition: all 0.3s ease;
+  animation: pwaPulse 2s infinite;
+}
+#pwa-install:hover {
+  background: var(--accent);
+  color: var(--paper) !important;
+  box-shadow: 0 0 20px rgba(255, 77, 28, 0.4);
+}
+@keyframes pwaPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 77, 28, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 77, 28, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 77, 28, 0); }
 }
 
 .nav-links a:hover {

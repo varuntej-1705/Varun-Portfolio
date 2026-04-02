@@ -415,3 +415,46 @@ document.addEventListener('keydown', (e) => {
 })();
 
 
+/* ═══════════════════════════════════
+   PWA & SERVICE WORKER
+═══════════════════════════════════ */
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('SW Registered'))
+            .catch(err => console.log('SW Registration Failed', err));
+    });
+}
+
+let deferredPrompt;
+const pwaItem = document.getElementById('pwa-item');
+const pwaBtn = document.getElementById('pwa-install');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (pwaItem) pwaItem.style.display = 'block';
+});
+
+if (pwaBtn) {
+    pwaBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+            if (choiceResult.outcome === 'accepted') {
+                console.log('User accepted the PWA install');
+                if (pwaItem) pwaItem.style.display = 'none';
+            }
+            deferredPrompt = null;
+        });
+    });
+}
+
+window.addEventListener('appinstalled', () => {
+    console.log('PWA installed');
+    if (pwaItem) pwaItem.style.display = 'none';
+});
+
+
+
